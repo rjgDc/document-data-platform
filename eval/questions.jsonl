@@ -1,0 +1,6 @@
+{"query": "Ist Glasbruch bei grober Fahrlässigkeit gedeckt?", "produkt": "hausrat", "tenant_id": "demo", "user_groups": ["sachbearbeitung"], "expected_docs": ["hausrat_2025"], "expected_status": "answered"}
+{"query": "Zahlt ihr ein Fahrrad um 02:00 Uhr vor dem Bahnhof?", "produkt": "hausrat", "tenant_id": "demo", "user_groups": ["sachbearbeitung"], "expected_docs": ["hausrat_2025"], "expected_status": "answered"}
+{"query": "Sind Folgeschäden nach Marderbiss begrenzt?", "produkt": "kfz", "tenant_id": "demo", "user_groups": ["sachbearbeitung"], "expected_docs": ["kfz_2025"], "expected_status": "answered"}
+{"query": "Gibt es eine Kulanzgrenze ohne Beleg?", "produkt": "hausrat", "tenant_id": "demo", "user_groups": ["kulanz_team"], "expected_docs": ["intern_kulanz_2025"], "expected_status": "answered"}
+{"query": "Gibt es eine Kulanzgrenze ohne Beleg?", "produkt": "hausrat", "tenant_id": "demo", "user_groups": ["sachbearbeitung"], "expected_docs": [], "expected_status": "abstained"}
+{"query": "Sind Drohnenschäden im Ausland mitversichert?", "produkt": null, "tenant_id": "demo", "user_groups": ["sachbearbeitung"], "expected_docs": [], "expected_status": "abstained"}

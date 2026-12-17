@@ -1,0 +1,45 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test-and-eval:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Prepare environment
+        run: cp .env.example .env
+
+      - name: Build and start services
+        run: docker compose up --build -d --wait
+
+      - name: Show service status
+        run: docker compose ps
+
+      - name: Run document ELT pipeline
+        run: docker compose exec -T app python -m src.pipeline.elt
+
+      - name: Run automated tests
+        run: docker compose exec -T app python -m pytest -q
+
+      - name: Run retrieval and answer evaluation
+        run: docker compose exec -T app python -m tests.eval_run
+
+      - name: Show logs on failure
+        if: failure()
+        run: docker compose logs --no-color
+
+      - name: Clean up CI environment
+        if: always()
+        run: docker compose down -v
