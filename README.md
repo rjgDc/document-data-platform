@@ -1,5 +1,7 @@
 # Document Data Platform
 
+[![CI](https://github.com/rjgDc/document-data-platform/actions/workflows/ci.yml/badge.svg)](https://github.com/rjgDc/document-data-platform/actions/workflows/ci.yml)
+
 **An incremental document ELT platform with PostgreSQL, pgvector, hybrid retrieval, and evidence-based answering.**
 
 A portfolio project demonstrating end-to-end data engineering, from raw document ingestion and transactional data processing to searchable document representations and a REST API.
